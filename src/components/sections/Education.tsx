@@ -2,6 +2,7 @@ import { site } from "@/content/site";
 import { ManifestHeader } from "@/components/ui/ManifestHeader";
 import { Reveal } from "@/components/motion/Reveal";
 import { DrawRule } from "@/components/motion/DrawRule";
+import { CountUp } from "@/components/motion/CountUp";
 
 export function Education() {
   return (
@@ -24,7 +25,8 @@ export function Education() {
                 {edu.short !== edu.degree && <span className="text-muted">{edu.degree}</span>}
               </div>
               <p className="label col-span-4 text-right text-muted md:col-span-2">
-                <span>{edu.start}</span> - <span>{edu.end}</span>
+                <CountUp value={edu.start} from={2000} pad={4} /> -{" "}
+                {typeof edu.end === "number" ? <CountUp value={edu.end} from={2000} pad={4} /> : edu.end}
               </p>
             </div>
             <DrawRule />
