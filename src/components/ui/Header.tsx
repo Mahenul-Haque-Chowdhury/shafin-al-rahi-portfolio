@@ -7,7 +7,7 @@ import { Magnetic } from "@/components/ui/Magnetic";
 import { DhakaTime } from "@/components/ui/DhakaTime";
 
 const SECTIONS = [
-  ["hero", "Hero"],
+  ["hero", ""], // no label over the hero: the name is already on screen
   ["about", "About"],
   ["highlights", "Highlights"],
   ["experience", "Experience"],
@@ -16,7 +16,7 @@ const SECTIONS = [
   ["contact", "Contact"],
 ] as const;
 
-const INITIAL_LABEL: string = SECTIONS[0][1];
+const INITIAL_LABEL = "";
 const scrollEase = (t: number) => 1 - Math.pow(1 - t, 4);
 
 /**
