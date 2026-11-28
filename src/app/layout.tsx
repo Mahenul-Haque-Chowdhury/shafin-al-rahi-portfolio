@@ -11,6 +11,21 @@ export const metadata: Metadata = {
   title: "Shafin Al Rahi | Logistics & Brand Management",
   description:
     "Shafin Al Rahi, Dhaka-based logistics, freight dispatch, events and brand management professional. Open to business opportunities.",
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", siteName: "Shafin Al Rahi", title: "Shafin Al Rahi | Logistics & Brand Management" },
+  twitter: { card: "summary_large_image", title: "Shafin Al Rahi | Logistics & Brand Management" },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: "Head of Marketing",
+  url: site.url,
+  address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "University of Liberal Arts Bangladesh" },
+  worksFor: { "@type": "Organization", name: "GrayVally Software Solutions", url: "https://grayvally.tech" },
+  sameAs: site.socials.map((s) => s.href),
 };
 
 export const viewport: Viewport = {
@@ -22,6 +37,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: preloaderBootScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <noscript>
           <style>{`.preloader{display:none!important}[data-hero-intro]{visibility:visible!important}`}</style>
         </noscript>

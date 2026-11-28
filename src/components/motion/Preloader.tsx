@@ -20,8 +20,9 @@ function release() {
   window.dispatchEvent(new Event(PRELOADER_DONE));
 }
 
-/** Runs in <head> before first paint: skip on repeat visits and reduced motion, else lock scroll. */
-export const preloaderBootScript = `try{var d=document.documentElement;if(sessionStorage.getItem("seen")||matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("preloader-skip")}else{d.classList.add("is-loading")}}catch(e){document.documentElement.classList.add("preloader-skip")}`;
+/** Runs in <head> before first paint: skip on repeat visits and reduced motion, else lock scroll.
+ * Failsafe: if the preloader has not released after 4s (script error, slow chunk), force it. */
+export const preloaderBootScript = `try{var d=document.documentElement;if(sessionStorage.getItem("seen")||matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("preloader-skip")}else{d.classList.add("is-loading");setTimeout(function(){if(window.__preloaderDone)return;window.__preloaderDone=true;d.classList.remove("is-loading");d.classList.add("preloader-skip");window.dispatchEvent(new Event("preloader:done"))},4000)}}catch(e){document.documentElement.classList.add("preloader-skip")}`;
 
 const letters = site.firstName.toUpperCase().split("");
 
