@@ -1,16 +1,17 @@
 import { site } from "@/content/site";
 import { ManifestHeader } from "@/components/ui/ManifestHeader";
+import { Reveal } from "@/components/motion/Reveal";
 
 export function Experience() {
   const stops = site.experience.length;
 
   return (
     <section id="experience" data-theme="dark" aria-labelledby="experience-title" className="py-section">
-      <ManifestHeader index="04" items={["Experience", `${stops} Stops`]} />
+      <ManifestHeader index="04" items={[site.experienceManifest, `${stops} Stops`]} />
 
-      <h2 id="experience-title" className="display mt-12 px-gutter text-h1 md:mt-20">
+      <Reveal as="h2" type="chars" id="experience-title" className="display mt-12 px-gutter text-h1 md:mt-20">
         {site.experienceHeading}
-      </h2>
+      </Reveal>
 
       <div className="relative mt-16 md:mt-24">
         {/* Route line (drawn with DrawSVG in Prompt 6). */}

@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { site } from "@/content/site";
 import { ManifestHeader } from "@/components/ui/ManifestHeader";
+import { WordFill } from "@/components/motion/WordFill";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -33,9 +34,9 @@ export function About() {
           <h2 id="about-title" className="label mb-8 text-muted">
             {site.bio.kicker}
           </h2>
-          <p className="font-display text-statement font-medium tracking-[-0.025em]">
+          <WordFill className="font-display text-statement font-medium tracking-[-0.025em]">
             <Statement text={site.bio.statement} accents={site.bio.accentWords} />
-          </p>
+          </WordFill>
         </div>
 
         <dl className="col-span-12 grid grid-cols-3 gap-gutter border-t border-rule pt-6 md:col-span-5 md:col-start-7">

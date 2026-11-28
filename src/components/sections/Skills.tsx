@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import { ManifestHeader } from "@/components/ui/ManifestHeader";
+import { Reveal } from "@/components/motion/Reveal";
 
 function MarqueeRow({ reverse = false }: { reverse?: boolean }) {
   const list = reverse ? [...site.skills].reverse() : site.skills;
@@ -25,9 +26,9 @@ export function Skills() {
     <section id="skills" data-theme="dark" aria-labelledby="skills-title" className="py-section">
       <ManifestHeader index="05" items={[site.skillsHeading, `${site.skills.length} Disciplines`]} />
 
-      <h2 id="skills-title" className="display mt-12 px-gutter text-h1 md:mt-20">
+      <Reveal as="h2" type="chars" id="skills-title" className="display mt-12 px-gutter text-h1 md:mt-20">
         {site.skillsHeading}
-      </h2>
+      </Reveal>
 
       <div className="mt-14 flex flex-col gap-2 overflow-x-clip border-y border-rule py-6 md:mt-20" aria-hidden="true">
         <MarqueeRow />

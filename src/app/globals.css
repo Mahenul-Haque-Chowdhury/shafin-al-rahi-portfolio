@@ -60,20 +60,8 @@
   }
 }
 
-/* Dark theme values. Until the theme engine (Prompt 2) tweens the root,
-   each dark section paints itself. */
-[data-theme="dark"] {
-  --bg: var(--ink);
-  --fg: var(--paper);
-  /* #6F6C66 on ink is about 3.6:1, lifted for text contrast (about 5.5:1). */
-  --fg-muted: #8f8c85;
-  --rule: rgba(242, 240, 235, 0.14);
-}
-
-[data-theme] {
-  background-color: var(--bg);
-  color: var(--fg);
-}
+/* Dark theme values (applied to the root by the theme engine, ThemeEngine.tsx):
+   bg ink, fg paper, muted #8F8C85 (lifted from #6F6C66 for contrast), rule rgba(242, 240, 235, 0.14). */
 
 /* ------------------------------------------------------------------ */
 /* Tailwind theme mapping                                              */

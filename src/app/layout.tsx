@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { fontVariables } from "@/lib/fonts";
 import { site } from "@/content/site";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -21,7 +22,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="skip-link label">
           Skip to content
         </a>
-        <div className="overflow-x-clip">{children}</div>
+        <SmoothScroll>
+          <div className="overflow-x-clip">{children}</div>
+        </SmoothScroll>
         <div className="grain" aria-hidden="true" />
       </body>
     </html>

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { site } from "@/content/site";
 import { ManifestHeader } from "@/components/ui/ManifestHeader";
 import { Button } from "@/components/ui/Button";
+import { DhakaTime } from "@/components/ui/DhakaTime";
 
 export function Hero() {
   const { portrait } = site;
@@ -13,7 +14,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative flex min-h-svh flex-col pt-16 md:pt-20"
     >
-      <ManifestHeader index="01" items={["Portfolio 2026", `Dhaka ${site.location.coords}`, "GMT+6"]} />
+      <ManifestHeader index="01" items={["Portfolio 2026", `Dhaka ${site.location.coords}`]} trailing={<DhakaTime />} />
 
       <h1 id="hero-title" className="sr-only">
         {site.shortName}, {site.tagline}

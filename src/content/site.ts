@@ -113,7 +113,8 @@ export const site = {
     { label: "Management", sub: "Events & Teams" },
     { label: "Business", sub: "BBA Candidate" },
   ] satisfies Highlight[],
-  experienceHeading: "Professional History",
+  experienceHeading: "The Route",
+  experienceManifest: "Professional History",
   experience,
   skillsHeading: "Skills",
   skills: [

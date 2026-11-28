@@ -1,23 +1,39 @@
+import { Fragment, type ReactNode } from "react";
+import { Reveal } from "@/components/motion/Reveal";
+import { DrawRule } from "@/components/motion/DrawRule";
+
 type Props = {
   index: string;
   items: readonly string[];
+  /** Live content (e.g. the clock) kept outside the SplitText target so React can keep updating it. */
+  trailing?: ReactNode;
   className?: string;
 };
 
-/** Mono manifest row, e.g. "(02)  ABOUT  ·  DHAKA, BD", with a rule under it. */
-export function ManifestHeader({ index, items, className = "" }: Props) {
+const sep = <span aria-hidden="true" className="mx-3 text-muted">·</span>;
+
+/** Mono manifest row, e.g. "(02)  ABOUT  ·  DHAKA, BD", with a rule that draws under it. */
+export function ManifestHeader({ index, items, trailing, className = "" }: Props) {
   return (
     <div className={`px-gutter ${className}`}>
-      <p className="label flex flex-wrap items-center gap-x-4 gap-y-1 pb-3 text-muted">
-        <span className="text-fg">({index})</span>
-        {items.map((item, i) => (
-          <span key={item} className="flex items-center gap-4">
-            {i > 0 && <span aria-hidden="true">·</span>}
-            <span className={i === 0 ? "text-fg" : undefined}>{item}</span>
+      <div className="label pb-3">
+        <Reveal as="p" type="words" className="inline">
+          <span className="mr-3">({index})</span>
+          {items.map((item, i) => (
+            <Fragment key={item}>
+              {i > 0 && sep}
+              <span className={i === 0 ? undefined : "text-muted"}>{item}</span>
+            </Fragment>
+          ))}
+        </Reveal>
+        {trailing && (
+          <span className="text-muted">
+            {sep}
+            {trailing}
           </span>
-        ))}
-      </p>
-      <div className="h-px w-full bg-rule" />
+        )}
+      </div>
+      <DrawRule />
     </div>
   );
 }

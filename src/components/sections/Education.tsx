@@ -1,17 +1,19 @@
 import { site } from "@/content/site";
 import { ManifestHeader } from "@/components/ui/ManifestHeader";
+import { Reveal } from "@/components/motion/Reveal";
+import { DrawRule } from "@/components/motion/DrawRule";
 
 export function Education() {
   return (
     <section id="education" data-theme="light" aria-labelledby="education-title" className="py-section">
       <ManifestHeader index="06" items={["Education"]} />
 
-      <h2 id="education-title" className="display mt-12 px-gutter text-h1 md:mt-20">
+      <Reveal as="h2" type="chars" id="education-title" className="display mt-12 px-gutter text-h1 md:mt-20">
         Education
-      </h2>
+      </Reveal>
 
       <div className="mt-14 px-gutter md:mt-20">
-        <div className="h-px w-full origin-left bg-rule" />
+        <DrawRule />
         {site.education.map((edu) => (
           // TODO: confirm dates with Shafin (High School Diploma, 2004 to 2018).
           <div key={edu.degree}>
@@ -25,7 +27,7 @@ export function Education() {
                 <span>{edu.start}</span> - <span>{edu.end}</span>
               </p>
             </div>
-            <div className="h-px w-full origin-left bg-rule" />
+            <DrawRule />
           </div>
         ))}
       </div>

@@ -1,16 +1,19 @@
 import { site } from "@/content/site";
+import { DhakaTime } from "@/components/ui/DhakaTime";
+import { ScrambleLabel } from "@/components/motion/ScrambleLabel";
 
 export function Footer() {
   return (
     <footer
-      data-theme="dark"
       className="flex h-full flex-col justify-between overflow-hidden pt-24 md:pt-28"
     >
       <div className="grid-12 label gap-y-8">
         <div className="col-span-6 flex flex-col gap-1.5 md:col-span-3">
           <span className="text-muted">© 2026</span>
           <span>{site.location.city}, {site.location.country}</span>
-          <span className="text-muted">GMT+6</span>
+          <span className="text-muted">
+            <DhakaTime />
+          </span>
         </div>
 
         <nav aria-label="Footer" className="col-span-6 md:col-span-3 md:col-start-7">
@@ -18,7 +21,7 @@ export function Footer() {
             {site.nav.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="hover:text-accent">
-                  {item.label}
+                  <ScrambleLabel text={item.label} />
                 </a>
               </li>
             ))}
