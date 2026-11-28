@@ -4,6 +4,7 @@ import { fontVariables } from "@/lib/fonts";
 import { site } from "@/content/site";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { Cursor } from "@/components/ui/Cursor";
+import { preloaderBootScript } from "@/components/motion/Preloader";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -18,7 +19,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={fontVariables}>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: preloaderBootScript }} />
+        <noscript>
+          <style>{`.preloader{display:none!important}[data-hero-intro]{visibility:visible!important}`}</style>
+        </noscript>
+      </head>
       <body>
         <a href="#main" className="skip-link label">
           Skip to content

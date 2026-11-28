@@ -79,6 +79,46 @@ html.has-cursor :is(input, textarea, select, [contenteditable="true"]) {
   cursor: auto;
 }
 
+/* Preloader (DESIGN.md 6.1): the boot script in <head> picks one of these before first paint. */
+html.preloader-skip .preloader {
+  display: none;
+}
+html.is-loading {
+  overflow: hidden;
+}
+
+/* Hero intro: hidden until the intro timeline has applied its from-states (no flash). */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.hero-ready) [data-hero-intro] {
+    visibility: hidden;
+  }
+}
+
+/* Availability dot: a soft ring pulsing out (transform and opacity only). */
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: inherit;
+  animation: pulse-ring 1.8s var(--ease-out) infinite;
+}
+@keyframes pulse-ring {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot::after {
+    animation: none;
+  }
+}
+
 /* Menu open without Lenis (reduced motion): stop native scroll. */
 html.menu-open {
   overflow: hidden;

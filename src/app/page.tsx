@@ -10,10 +10,12 @@ import { Footer } from "@/components/sections/Footer";
 import { ThemeEngine } from "@/components/motion/ThemeEngine";
 import { DevTools } from "@/components/motion/DevTools";
 import { RouteProgress } from "@/components/ui/RouteProgress";
+import { Preloader } from "@/components/motion/Preloader";
 
 export default function Home() {
   return (
     <>
+      <Preloader />
       <Header />
       <main id="main" className="relative z-1 bg-bg">
         <Hero />
