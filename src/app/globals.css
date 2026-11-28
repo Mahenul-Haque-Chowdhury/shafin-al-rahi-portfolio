@@ -85,6 +85,23 @@ html.preloader-skip .preloader {
 }
 html.is-loading {
   overflow: hidden;
+  /* CSS-only failsafe: unlock scroll after 5s even if no script runs. */
+  animation: preloader-unlock 0s 5s forwards;
+}
+/* CSS-only failsafe: the overlay can never stay up longer than 5s. */
+.preloader {
+  animation: preloader-kill 0s 5s forwards;
+}
+@keyframes preloader-kill {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+@keyframes preloader-unlock {
+  to {
+    overflow: visible;
+  }
 }
 
 /* Hero intro: hidden until the intro timeline has applied its from-states (no flash). */
