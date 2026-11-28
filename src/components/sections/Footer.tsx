@@ -1,14 +1,36 @@
+"use client";
+import { useRef } from "react";
+import { gsap, useGSAP, MQ } from "@/lib/gsap";
 import { site } from "@/content/site";
 import { DhakaTime } from "@/components/ui/DhakaTime";
 import { ScrambleLabel } from "@/components/motion/ScrambleLabel";
 import { Magnetic } from "@/components/ui/Magnetic";
 
 export function Footer() {
+  const ref = useRef<HTMLElement>(null);
+
+  // Curtain parallax: content drifts from yPercent -30 to 0 as the footer is revealed.
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MQ.motion, () => {
+        const clip = ref.current!.closest(".footer-clip");
+        gsap.fromTo(
+          ref.current!.querySelectorAll("[data-footer-drift]"),
+          { yPercent: -30 },
+          { yPercent: 0, ease: "none", scrollTrigger: { trigger: clip, start: "top bottom", end: "bottom bottom", scrub: true } },
+        );
+      });
+    },
+    { scope: ref },
+  );
+
   return (
     <footer
+      ref={ref}
       className="theme-dark flex h-full flex-col justify-between overflow-hidden bg-bg pt-24 text-fg md:pt-28"
     >
-      <div className="grid-12 label gap-y-8">
+      <div data-footer-drift className="grid-12 label gap-y-8">
         <div className="col-span-6 flex flex-col gap-1.5 md:col-span-3">
           <span className="text-muted">© 2026</span>
           <span>{site.location.city}, {site.location.country}</span>
