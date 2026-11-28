@@ -98,6 +98,11 @@ html.is-loading {
     pointer-events: none;
   }
 }
+@keyframes hero-failsafe {
+  to {
+    visibility: visible;
+  }
+}
 @keyframes preloader-unlock {
   to {
     overflow: visible;
@@ -108,6 +113,8 @@ html.is-loading {
 @media (prefers-reduced-motion: no-preference) {
   html:not(.hero-ready) [data-hero-intro] {
     visibility: hidden;
+    /* Failsafe: show the hero after 5s even if the intro script never runs. */
+    animation: hero-failsafe 0s 5s forwards;
   }
 }
 
