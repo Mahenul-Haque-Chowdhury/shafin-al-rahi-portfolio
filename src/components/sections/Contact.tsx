@@ -1,6 +1,7 @@
 import { site } from "@/content/site";
 import { ManifestHeader } from "@/components/ui/ManifestHeader";
 import { Button } from "@/components/ui/Button";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 export function Contact() {
   const { email, phone, cv, blurb } = site.contact;
@@ -50,9 +51,11 @@ export function Contact() {
             ))}
           </ul>
 
-          <Button href={cv} variant="outline" download>
-            Download CV
-          </Button>
+          <Magnetic>
+            <Button href={cv} variant="outline" download>
+              Download CV
+            </Button>
+          </Magnetic>
         </div>
       </div>
     </section>

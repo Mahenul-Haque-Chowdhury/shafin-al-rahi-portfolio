@@ -1,11 +1,12 @@
 import { site } from "@/content/site";
 import { DhakaTime } from "@/components/ui/DhakaTime";
 import { ScrambleLabel } from "@/components/motion/ScrambleLabel";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 export function Footer() {
   return (
     <footer
-      className="flex h-full flex-col justify-between overflow-hidden pt-24 md:pt-28"
+      className="theme-dark flex h-full flex-col justify-between overflow-hidden bg-bg pt-24 text-fg md:pt-28"
     >
       <div className="grid-12 label gap-y-8">
         <div className="col-span-6 flex flex-col gap-1.5 md:col-span-3">
@@ -29,13 +30,17 @@ export function Footer() {
         </nav>
 
         <div className="col-span-12 md:col-span-3 md:col-start-10 md:justify-self-end">
-          <a
-            href="#hero"
-            data-cursor="TOP"
-            className="label inline-flex h-14 items-center rounded-pill border border-fg px-7 hover:bg-fg hover:text-bg"
-          >
-            Back to top <span aria-hidden="true" className="ml-3">↑</span>
-          </a>
+          <Magnetic>
+            <a
+              href="#hero"
+              data-cursor="TOP"
+              className="label inline-flex h-14 items-center rounded-pill border border-fg px-7 transition-colors duration-500 hover:bg-fg hover:text-bg"
+            >
+              <span data-magnetic-label className="inline-flex items-center">
+                Back to top <span aria-hidden="true" className="ml-3">↑</span>
+              </span>
+            </a>
+          </Magnetic>
         </div>
       </div>
 

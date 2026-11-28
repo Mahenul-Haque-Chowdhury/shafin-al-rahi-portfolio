@@ -9,6 +9,7 @@ import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { ThemeEngine } from "@/components/motion/ThemeEngine";
 import { DevTools } from "@/components/motion/DevTools";
+import { RouteProgress } from "@/components/ui/RouteProgress";
 
 export default function Home() {
   return (
@@ -24,12 +25,13 @@ export default function Home() {
         <Contact />
       </main>
       {/* Curtain footer (DESIGN.md 5.5) */}
-      <div className="footer-clip" data-theme="dark">
+      <div className="footer-clip">
         <div className="footer-fixed">
           <Footer />
         </div>
       </div>
       <ThemeEngine />
+      <RouteProgress />
       {process.env.NODE_ENV !== "production" && <DevTools />}
     </>
   );

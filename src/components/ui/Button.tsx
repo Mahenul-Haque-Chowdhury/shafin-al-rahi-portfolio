@@ -16,7 +16,9 @@ const variants = {
 export function Button({ variant = "accent", className = "", children, ...rest }: Props) {
   return (
     <a className={`${base} ${variants[variant]} ${className}`} {...rest}>
-      {children}
+      <span data-magnetic-label className="inline-flex items-center gap-3">
+        {children}
+      </span>
     </a>
   );
 }

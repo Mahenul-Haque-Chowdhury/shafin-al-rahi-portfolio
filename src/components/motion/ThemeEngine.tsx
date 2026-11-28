@@ -10,7 +10,9 @@ const THEMES: Record<Theme, Record<string, string>> = {
 
 /**
  * Section colour transitions (DESIGN.md 6.7). One trigger per [data-theme] block tweens the
- * live colour variables on <html>. Reduced motion switches instantly.
+ * live colour variables on <html>. The footer is excluded: it carries its own local dark
+ * variables (.theme-dark) so it is dark from the first pixel of the curtain reveal.
+ * Reduced motion switches instantly.
  */
 export function ThemeEngine() {
   useGSAP(() => {
@@ -25,7 +27,7 @@ export function ThemeEngine() {
       gsap.to(root, { ...THEMES[theme], duration: reduced ? 0 : 0.8, ease: "power2.inOut", overwrite: true });
     };
 
-    gsap.utils.toArray<HTMLElement>("[data-theme]").forEach((section) => {
+    gsap.utils.toArray<HTMLElement>("main [data-theme]").forEach((section) => {
       const theme = (section.dataset.theme as Theme) ?? "light";
       ScrollTrigger.create({
         trigger: section,

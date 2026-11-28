@@ -3,6 +3,7 @@ import "./globals.css";
 import { fontVariables } from "@/lib/fonts";
 import { site } from "@/content/site";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { Cursor } from "@/components/ui/Cursor";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -26,6 +27,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="overflow-x-clip">{children}</div>
         </SmoothScroll>
         <div className="grain" aria-hidden="true" />
+        {/* Direct child of body: no transformed ancestor can break position: fixed. */}
+        <Cursor />
       </body>
     </html>
   );

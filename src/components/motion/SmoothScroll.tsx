@@ -1,31 +1,44 @@
 "use client";
 import "lenis/dist/lenis.css";
-import { ReactLenis, type LenisRef } from "lenis/react";
-import { useEffect, useRef } from "react";
+import { ReactLenis, useLenis } from "lenis/react";
+import { useEffect } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
-export function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<LenisRef>(null);
-  const reduced = usePrefersReducedMotion();
+/**
+ * Drives Lenis from the GSAP ticker. It lives inside <ReactLenis> and waits for useLenis() to
+ * return the instance: reading the ref in the provider's own effect runs before Lenis exists,
+ * which left Lenis eating wheel events without ever scrolling.
+ */
+function LenisTicker() {
+  const lenis = useLenis();
 
   useEffect(() => {
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
-    if (reduced) return;
-    const lenis = lenisRef.current?.lenis;
-    const update = (time: number) => lenis?.raf(time * 1000);
-    lenis?.on("scroll", ScrollTrigger.update);
+    if (!lenis) return;
+    const update = (time: number) => lenis.raf(time * 1000);
+    lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add(update);
     gsap.ticker.lagSmoothing(0);
     return () => {
       gsap.ticker.remove(update);
-      lenis?.off("scroll", ScrollTrigger.update);
+      lenis.off("scroll", ScrollTrigger.update);
     };
-  }, [reduced]);
+  }, [lenis]);
+
+  return null;
+}
+
+export function SmoothScroll({ children }: { children: React.ReactNode }) {
+  const reduced = usePrefersReducedMotion();
+
+  useEffect(() => {
+    document.fonts.ready.then(() => ScrollTrigger.refresh());
+  }, []);
 
   if (reduced) return <>{children}</>;
   return (
-    <ReactLenis root ref={lenisRef} options={{ autoRaf: false, lerp: 0.1, wheelMultiplier: 1, anchors: true }}>
+    <ReactLenis root options={{ autoRaf: false, lerp: 0.1, wheelMultiplier: 1, anchors: true }}>
+      <LenisTicker />
       {children}
     </ReactLenis>
   );

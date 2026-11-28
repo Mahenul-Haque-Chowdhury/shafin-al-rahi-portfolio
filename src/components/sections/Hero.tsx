@@ -3,6 +3,7 @@ import { site } from "@/content/site";
 import { ManifestHeader } from "@/components/ui/ManifestHeader";
 import { Button } from "@/components/ui/Button";
 import { DhakaTime } from "@/components/ui/DhakaTime";
+import { Magnetic } from "@/components/ui/Magnetic";
 
 export function Hero() {
   const { portrait } = site;
@@ -75,12 +76,16 @@ export function Hero() {
             {site.availability}
           </p>
           <div className="flex w-full flex-wrap gap-3 md:justify-end">
-            <Button href={`mailto:${site.contact.email}`} data-cursor="EMAIL" className="flex-1 md:flex-none">
-              {site.ctas.primary}
-            </Button>
-            <Button href="#experience" variant="outline" className="flex-1 md:flex-none">
-              {site.ctas.secondary}
-            </Button>
+            <Magnetic className="flex-1 md:flex-none">
+              <Button href={`mailto:${site.contact.email}`} data-cursor="EMAIL" className="w-full">
+                {site.ctas.primary}
+              </Button>
+            </Magnetic>
+            <Magnetic className="flex-1 md:flex-none">
+              <Button href="#experience" variant="outline" className="w-full">
+                {site.ctas.secondary}
+              </Button>
+            </Magnetic>
           </div>
         </div>
       </div>

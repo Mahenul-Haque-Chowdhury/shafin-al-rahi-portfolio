@@ -60,8 +60,29 @@
   }
 }
 
-/* Dark theme values (applied to the root by the theme engine, ThemeEngine.tsx):
-   bg ink, fg paper, muted #8F8C85 (lifted from #6F6C66 for contrast), rule rgba(242, 240, 235, 0.14). */
+/* Dark theme values. The theme engine (ThemeEngine.tsx) tweens these onto the root for dark
+   sections. .theme-dark scopes them locally (the curtain footer). */
+.theme-dark {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  /* #6F6C66 on ink is about 3.6:1, lifted for text contrast (about 5.5:1). */
+  --fg-muted: #8f8c85;
+  --rule: rgba(242, 240, 235, 0.14);
+}
+
+/* Custom cursor active: hide the native one, except where text is typed. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none;
+}
+html.has-cursor :is(input, textarea, select, [contenteditable="true"]) {
+  cursor: auto;
+}
+
+/* Menu open without Lenis (reduced motion): stop native scroll. */
+html.menu-open {
+  overflow: hidden;
+}
 
 /* ------------------------------------------------------------------ */
 /* Tailwind theme mapping                                              */
