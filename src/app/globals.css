@@ -1,65 +1,224 @@
-@import "../../node_modules/tailwindcss/theme.css";
-@import "../../node_modules/tailwindcss/preflight.css";
-@import "../../node_modules/tailwindcss/utilities.css";
+@import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
-}
-
+/* ------------------------------------------------------------------ */
+/* Design tokens (DESIGN.md section 3)                                 */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* color */
+  --paper: #f2f0eb;
+  --ink: #0e0e0e;
+  --muted: #8a8780;
+  --line: rgba(14, 14, 14, 0.14);
+  --accent: #ff4d00;
+  --accent-ink: #0e0e0e;
+
+  /* Accessible muted for body text: #8A8780 on paper is about 3.1:1,
+     so text uses this darker value (about 5.6:1). DESIGN.md 10. */
+  --muted-text: #66635d;
+
+  /* live theme vars (tweened by the theme engine in Prompt 2) */
+  --bg: var(--paper);
+  --fg: var(--ink);
+  --fg-muted: var(--muted-text);
+  --rule: var(--line);
+
+  /* type scale (fluid) */
+  --fs-hero: clamp(4.5rem, 17.5vw, 22rem);
+  --fs-mega: clamp(4rem, 18vw, 20rem);
+  --fs-h1: clamp(3rem, 9vw, 11rem);
+  --fs-h2: clamp(2rem, 5.5vw, 6.5rem);
+  --fs-statement: clamp(1.75rem, 3.6vw, 4rem);
+  --fs-body: clamp(1rem, 1.1vw, 1.25rem);
+  --fs-label: 0.75rem;
+
+  --tracking-display: -0.045em;
+  --tracking-label: 0.08em;
+  --leading-display: 0.86;
+
+  /* spacing */
+  --gutter: clamp(1rem, 2.5vw, 2.5rem);
+  --section-y: clamp(6rem, 16vw, 14rem);
+  --radius-pill: 999px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.83, 0, 0.17, 1);
+
+  /* layers */
+  --z-grain: 90;
+  --z-cursor: 100;
+  --z-nav: 80;
+  --z-menu: 85;
+  --z-preloader: 110;
+
+  --footer-h: 70svh;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (min-width: 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --footer-h: 100svh;
   }
 }
 
-body {
-  background: transparent;
-  color: var(--foreground);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  overflow-x: hidden;
+/* Dark theme values. Until the theme engine (Prompt 2) tweens the root,
+   each dark section paints itself. */
+[data-theme="dark"] {
+  --bg: var(--ink);
+  --fg: var(--paper);
+  /* #6F6C66 on ink is about 3.6:1, lifted for text contrast (about 5.5:1). */
+  --fg-muted: #8f8c85;
+  --rule: rgba(242, 240, 235, 0.14);
 }
 
-@keyframes app-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+[data-theme] {
+  background-color: var(--bg);
+  color: var(--fg);
 }
 
-.app-enter {
-  animation: app-fade-up 600ms ease-out both;
+/* ------------------------------------------------------------------ */
+/* Tailwind theme mapping                                              */
+/* ------------------------------------------------------------------ */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+
+  --font-display: var(--font-clash), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-hero: var(--fs-hero);
+  --text-hero--line-height: var(--leading-display);
+  --text-mega: var(--fs-mega);
+  --text-mega--line-height: var(--leading-display);
+  --text-h1: var(--fs-h1);
+  --text-h1--line-height: var(--leading-display);
+  --text-h2: var(--fs-h2);
+  --text-h2--line-height: 0.92;
+  --text-statement: var(--fs-statement);
+  --text-statement--line-height: 1.12;
+  --text-body: var(--fs-body);
+  --text-body--line-height: 1.55;
+  --text-label: var(--fs-label);
+  --text-label--line-height: 1.4;
+
+  --tracking-display: var(--tracking-display);
+  --tracking-label: var(--tracking-label);
+  --leading-display: var(--leading-display);
+
+  --radius-pill: var(--radius-pill);
+  --spacing-gutter: var(--gutter);
+  --spacing-section: var(--section-y);
+
+  --breakpoint-sm: 390px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1440px;
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
   html {
-    scroll-behavior: auto;
+    background: var(--paper);
+    -webkit-text-size-adjust: 100%;
   }
 
-  .app-enter {
-    animation: none;
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: var(--fs-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 }
 
-.beams-container {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--fs-label);
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+  }
+
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    padding-inline: var(--gutter);
+  }
+
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--fg);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 200;
+    padding: 0.75rem 1rem;
+    background: var(--accent);
+    color: var(--accent-ink);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* Film grain (DESIGN.md 3, Texture) */
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-grain);
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Curtain footer (DESIGN.md 5.5) */
+  .footer-clip {
+    position: relative;
+    height: var(--footer-h);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .footer-fixed {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: var(--footer-h);
+  }
 }

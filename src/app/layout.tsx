@@ -1,36 +1,28 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import DarkVeilBackground from "@/components/DarkVeilBackground";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { fontVariables } from "@/lib/fonts";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  title: "Shafin Al Rahi",
-  description: "Shafin Al Rahi — Portfolio",
+  metadataBase: new URL(site.url),
+  title: "Shafin Al Rahi | Logistics & Brand Management",
+  description:
+    "Shafin Al Rahi, Dhaka-based logistics, freight dispatch, events and brand management professional. Open to business opportunities.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: "#f2f0eb",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
-      <body
-        suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} antialiased relative`}
-      >
-        <DarkVeilBackground />
-        <div className="app-enter relative z-10">{children}</div>
+    <html lang="en" className={fontVariables}>
+      <body>
+        <a href="#main" className="skip-link label">
+          Skip to content
+        </a>
+        <div className="overflow-x-clip">{children}</div>
+        <div className="grain" aria-hidden="true" />
       </body>
     </html>
   );
