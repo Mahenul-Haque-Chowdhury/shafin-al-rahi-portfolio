@@ -18,16 +18,18 @@ export function WordFill({ as: Tag = "p", className, children }: Props) {
           type: "words",
           autoSplit: true,
           onSplit(self) {
-            return gsap.fromTo(
-              self.words,
-              { opacity: 0.15 },
-              {
-                opacity: 1,
-                ease: "none",
-                stagger: 0.1,
-                scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 55%", scrub: true },
-              },
-            );
+            const words = self.words as HTMLElement[];
+            const tl = gsap.timeline({
+              defaults: { ease: "none" },
+              scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 55%", scrub: true },
+            });
+            tl.fromTo(words, { opacity: 0.15 }, { opacity: 1, duration: 0.5, stagger: 0.1 }, 0);
+            // Key words ([data-accent]) start in the text colour and turn accent as they fill.
+            const fg = getComputedStyle(el).color;
+            words.forEach((w, i) => {
+              if (w.closest("[data-accent]")) tl.fromTo(w, { color: fg }, { color: "var(--accent)", duration: 0.3 }, i * 0.1 + 0.4);
+            });
+            return tl;
           },
         });
       });

@@ -2,10 +2,9 @@ import { Fragment } from "react";
 import { site } from "@/content/site";
 import { ManifestHeader } from "@/components/ui/ManifestHeader";
 import { WordFill } from "@/components/motion/WordFill";
+import { CountUp } from "@/components/motion/CountUp";
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
-/** Wraps the key words in accent spans (the word fill targets them in Prompt 5). */
+/** Wraps the key words in accent spans; the word fill turns them accent as they fill. */
 function Statement({ text, accents }: { text: string; accents: readonly string[] }) {
   const words = text.split(" ");
   return (
@@ -45,7 +44,7 @@ export function About() {
               <dt className="label order-2 text-muted">{stat.label}</dt>
               <dd className="order-1 font-mono text-[clamp(1.75rem,3vw,3rem)] leading-none tracking-[-0.04em]">
                 {stat.prefix && <span className="mr-1.5 text-[0.45em] tracking-label uppercase">{stat.prefix}</span>}
-                {stat.value < 100 ? pad(stat.value) : stat.value}
+                <CountUp value={stat.value} from={stat.value > 100 ? 2000 : 0} pad={2} />
               </dd>
             </div>
           ))}
