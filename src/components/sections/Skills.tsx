@@ -24,7 +24,7 @@ function MarqueeRow({ reverse = false }: { reverse?: boolean }) {
 export function Skills() {
   return (
     <section id="skills" data-theme="dark" aria-labelledby="skills-title" className="py-section">
-      <ManifestHeader index="05" items={[site.skillsHeading, `${site.skills.length} Disciplines`]} />
+      <ManifestHeader items={[site.skillsHeading, `${site.skills.length} Disciplines`]} />
 
       <Reveal as="h2" type="chars" id="skills-title" className="display mt-12 px-gutter text-h1 md:mt-20">
         {site.skillsHeading}
@@ -38,12 +38,11 @@ export function Skills() {
       </div>
 
       <ul className="grid-12 mt-14 gap-y-px md:mt-20">
-        {site.skills.map((skill, i) => (
+        {site.skills.map((skill) => (
           <li
             key={skill}
-            className="label col-span-12 flex gap-4 border-b border-rule py-4 sm:col-span-6 md:col-span-4"
+            className="label col-span-12 flex border-b border-rule py-4 sm:col-span-6 md:col-span-4"
           >
-            <span className="text-muted">{String(i + 1).padStart(2, "0")}</span>
             {skill}
           </li>
         ))}

@@ -16,8 +16,7 @@ const SECTIONS = [
   ["contact", "Contact"],
 ] as const;
 
-const pad = (n: number) => String(n).padStart(2, "0");
-const INITIAL_LABEL = `01 / ${SECTIONS[0][1]}`;
+const INITIAL_LABEL: string = SECTIONS[0][1];
 const scrollEase = (t: number) => 1 - Math.pow(1 - t, 4);
 
 /**
@@ -80,14 +79,14 @@ export function Header() {
         gsap.to(el, { duration: 0.6, ease: "none", overwrite: true, scrambleText: { text, chars: "upperCase", speed: 0.6 } });
       };
       el.dataset.target = current;
-      SECTIONS.forEach(([id, name], i) => {
+      SECTIONS.forEach(([id, name]) => {
         const section = document.getElementById(id);
         if (!section) return;
         ScrollTrigger.create({
           trigger: section,
           start: "top 50%",
           end: "bottom 50%",
-          onToggle: (self) => self.isActive && setLabel(`${pad(i + 1)} / ${name}`),
+          onToggle: (self) => self.isActive && setLabel(name),
         });
       });
 
@@ -245,7 +244,6 @@ export function Header() {
                   {...(i === 0 ? { "data-menu-focus": "" } : {})}
                   className="group flex items-baseline gap-4 py-1 md:gap-8"
                 >
-                  <span className="label w-8 shrink-0">{pad(i + 1)}</span>
                   <span className="display text-h1 transition-transform duration-500 group-hover:translate-x-6 group-focus-visible:translate-x-6">
                     {item.label}
                   </span>

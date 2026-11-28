@@ -27,7 +27,7 @@ function Statement({ text, accents }: { text: string; accents: readonly string[]
 export function About() {
   return (
     <section id="about" data-theme="light" aria-labelledby="about-title" className="py-section">
-      <ManifestHeader index="02" items={["About", site.location.short, site.location.coords]} />
+      <ManifestHeader items={["About", site.location.short, site.location.coords]} />
 
       <div className="grid-12 mt-16 gap-y-16 md:mt-24">
         <div className="col-span-12 md:col-span-10 md:col-start-2">

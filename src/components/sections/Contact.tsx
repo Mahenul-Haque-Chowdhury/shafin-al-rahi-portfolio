@@ -8,7 +8,7 @@ export function Contact() {
 
   return (
     <section id="contact" data-theme="light" aria-labelledby="contact-title" className="pt-section pb-16 md:pb-24">
-      <ManifestHeader index="07" items={["Contact", "Available Now"]} />
+      <ManifestHeader items={["Contact", "Available Now"]} />
 
       <h2 id="contact-title" className="mt-12 px-gutter md:mt-20">
         <a href={`mailto:${email}`} data-cursor="EMAIL" className="display block text-mega hover:text-accent">

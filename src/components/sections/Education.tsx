@@ -6,7 +6,7 @@ import { DrawRule } from "@/components/motion/DrawRule";
 export function Education() {
   return (
     <section id="education" data-theme="light" aria-labelledby="education-title" className="py-section">
-      <ManifestHeader index="06" items={["Education"]} />
+      <ManifestHeader items={["Education"]} />
 
       <Reveal as="h2" type="chars" id="education-title" className="display mt-12 px-gutter text-h1 md:mt-20">
         Education

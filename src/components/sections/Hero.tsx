@@ -15,7 +15,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative flex min-h-svh flex-col pt-16 md:pt-20"
     >
-      <ManifestHeader index="01" items={["Portfolio 2026", `Dhaka ${site.location.coords}`]} trailing={<DhakaTime />} />
+      <ManifestHeader items={["Portfolio 2026", `Dhaka ${site.location.coords}`]} trailing={<DhakaTime />} />
 
       <h1 id="hero-title" className="sr-only">
         {site.shortName}, {site.tagline}
@@ -49,7 +49,7 @@ export function Hero() {
             />
           </div>
           <p className="label mt-3 hidden justify-between text-muted md:flex">
-            <span>Fig. 01</span>
+            <span>{site.shortName}</span>
             <span>{site.location.city}, {site.location.country}</span>
           </p>
           </div>

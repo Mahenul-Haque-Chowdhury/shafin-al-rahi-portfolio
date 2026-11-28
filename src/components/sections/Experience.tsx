@@ -7,7 +7,7 @@ export function Experience() {
 
   return (
     <section id="experience" data-theme="dark" aria-labelledby="experience-title" className="py-section">
-      <ManifestHeader index="04" items={[site.experienceManifest, `${stops} Stops`]} />
+      <ManifestHeader items={[site.experienceManifest, `${stops} Stops`]} />
 
       <Reveal as="h2" type="chars" id="experience-title" className="display mt-12 px-gutter text-h1 md:mt-20">
         {site.experienceHeading}
@@ -18,16 +18,14 @@ export function Experience() {
         <div className="absolute inset-y-0 left-gutter w-px bg-rule" aria-hidden="true" />
 
         <ol>
-          {site.experience.map((job, i) => (
+          {site.experience.map((job) => (
             <li key={`${job.role}-${job.company}`} className="relative">
               <span
                 className="absolute left-gutter top-9 size-3.5 -translate-x-1/2 rounded-full border border-fg bg-bg md:top-12"
                 aria-hidden="true"
               />
               <div className="grid-12 gap-y-3 py-8 pl-[calc(var(--gutter)*2.25)] md:py-11">
-                <span className="label col-span-12 text-muted md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-
-                <div className="col-span-12 md:col-span-6">
+                <div className="col-span-12 md:col-span-7">
                   <h3 className="display text-h2">{job.role}</h3>
                   <p className="mt-4 max-w-xl text-muted">{job.desc}</p>
                 </div>
