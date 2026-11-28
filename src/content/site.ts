@@ -18,7 +18,7 @@ export type Education = {
   short: string;
   school: string;
   start: number;
-  end: number | "Present";
+  end: number | "Present" | "Graduated";
 };
 
 export type Stat = { value: number; prefix?: string; label: string };
@@ -67,7 +67,8 @@ const education: Education[] = [
     short: "BBA",
     school: "University of Liberal Arts Bangladesh (ULAB)",
     start: 2021,
-    end: "Present",
+    // TODO: get Shafin's BBA graduation year and replace "Graduated" with it.
+    end: "Graduated",
   },
   {
     degree: "High School Diploma",
@@ -99,7 +100,7 @@ export const site = {
   bio: {
     kicker: "Hello, I am Shafin",
     statement:
-      "Currently pursuing a BBA at ULAB, Dhaka. A Business Admin & Logistics Specialist with proven skills in Freight Dispatching, Event Management, and Luxury Brands (VEPHYR).",
+      "BBA graduate from ULAB, Dhaka. A Business Admin & Logistics Specialist with proven skills in Freight Dispatching, Event Management, and Luxury Brands (VEPHYR).",
     accentWords: ["Logistics", "Event", "Brands"],
   },
   stats: [
@@ -111,7 +112,7 @@ export const site = {
   highlights: [
     { label: "Logistics", sub: "Dispatching & Routing" },
     { label: "Management", sub: "Events & Teams" },
-    { label: "Business", sub: "BBA Candidate" },
+    { label: "Business", sub: "BBA Graduate" },
   ] satisfies Highlight[],
   experienceHeading: "The Route",
   experienceManifest: "Professional History",
