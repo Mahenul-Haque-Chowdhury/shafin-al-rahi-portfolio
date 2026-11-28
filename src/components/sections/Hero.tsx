@@ -15,7 +15,7 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="relative flex min-h-svh flex-col pt-16 md:pt-20"
     >
-      <ManifestHeader items={["Portfolio 2026", `Dhaka ${site.location.coords}`]} trailing={<DhakaTime />} />
+      <ManifestHeader items={[`${site.location.city}, ${site.location.country}`, site.location.coords]} trailing={<DhakaTime />} />
 
       <h1 id="hero-title" className="sr-only">
         {site.shortName}, {site.tagline}
